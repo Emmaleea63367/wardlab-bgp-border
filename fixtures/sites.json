@@ -1,0 +1,97 @@
+{
+  "devices": {
+    "north": {
+      "as": 64497,
+      "changes": "sequenced"
+    },
+    "south": {
+      "as": 64497,
+      "changes": "atomic"
+    },
+    "campus": {
+      "as": 64498,
+      "changes": "sequenced"
+    }
+  },
+  "neighbors": [
+    [
+      "north",
+      "nt",
+      64499,
+      "provider"
+    ],
+    [
+      "south",
+      "st",
+      64500,
+      "provider"
+    ],
+    [
+      "south",
+      "collab",
+      64501,
+      "partner"
+    ],
+    [
+      "south",
+      "campus",
+      64498,
+      "customer"
+    ]
+  ],
+  "prefixes": [
+    "192.0.2.0/24",
+    "192.0.2.0/25",
+    "192.0.2.128/25",
+    "203.0.113.0/24"
+  ],
+  "readings": {
+    "north": {
+      "session": "nt",
+      "revision": 7,
+      "best": "campus",
+      "exports": [
+        "192.0.2.0/24"
+      ]
+    },
+    "south": {
+      "session": "st",
+      "revision": 5,
+      "best": "north",
+      "exports": [
+        "192.0.2.128/25"
+      ]
+    },
+    "campus": {
+      "session": "cf",
+      "revision": 18,
+      "best": "lab",
+      "exports": [
+        "192.0.2.0/25"
+      ]
+    }
+  },
+  "internal_links": [
+    [
+      "north",
+      "south"
+    ],
+    [
+      "north",
+      "campus"
+    ],
+    [
+      "south",
+      "campus"
+    ]
+  ],
+  "instances": {
+    "lab": {
+      "owner": "campus",
+      "up": [
+        "192.0.2.0/25",
+        "192.0.2.128/25"
+      ]
+    }
+  }
+}

@@ -1,0 +1,193 @@
+[
+  {
+    "kind": "roa",
+    "seen": 0,
+    "when": 0,
+    "prefix": "192.0.2.0/24",
+    "max_len": 25,
+    "origin": 64498,
+    "start": 0,
+    "end": 55,
+    "allow": true
+  },
+  {
+    "kind": "roa",
+    "seen": 0,
+    "when": 0,
+    "prefix": "203.0.113.0/24",
+    "max_len": 24,
+    "origin": 64500,
+    "start": 0,
+    "end": 45,
+    "allow": true
+  },
+  {
+    "kind": "relationship",
+    "seen": 0,
+    "when": 0,
+    "provider": 64497,
+    "customers": [
+      64498
+    ],
+    "start": 0,
+    "end": 60
+  },
+  {
+    "kind": "relationship",
+    "seen": 0,
+    "when": 0,
+    "provider": 64500,
+    "customers": [
+      64501
+    ],
+    "start": 0,
+    "end": 60
+  },
+  {
+    "kind": "rib",
+    "seen": 1,
+    "when": 1,
+    "device": "north",
+    "session": "nt",
+    "revision": 7,
+    "prefix": "192.0.2.0/24",
+    "path": [
+      64497,
+      64498
+    ],
+    "next": "campus",
+    "view": "out"
+  },
+  {
+    "kind": "rib",
+    "seen": 2,
+    "when": 2,
+    "device": "south",
+    "session": "st",
+    "revision": 5,
+    "prefix": "192.0.2.128/25",
+    "path": [
+      64498
+    ],
+    "next": "north",
+    "view": "best"
+  },
+  {
+    "kind": "rib",
+    "seen": 3,
+    "when": 3,
+    "device": "north",
+    "session": "nt",
+    "revision": 7,
+    "prefix": "203.0.113.0/24",
+    "path": [
+      64499,
+      64500
+    ],
+    "next": "nt",
+    "view": "in"
+  },
+  {
+    "kind": "proposal",
+    "seen": 4,
+    "when": 4,
+    "id": "change-8",
+    "prefixes": [
+      "192.0.2.0/24",
+      "192.0.2.128/25",
+      "203.0.113.0/24"
+    ],
+    "confirmed_backups": {
+      "192.0.2.0/25": [
+        "campus"
+      ],
+      "192.0.2.128/25": [
+        "south",
+        "campus"
+      ]
+    },
+    "allowed_external": [
+      "nt",
+      "collab"
+    ]
+  },
+  {
+    "kind": "change",
+    "seen": 6,
+    "when": 6,
+    "id": "change-8",
+    "device": "north",
+    "revision": 8,
+    "status": "received",
+    "steps": [
+      "filter",
+      "route"
+    ]
+  },
+  {
+    "kind": "change",
+    "seen": 8,
+    "when": 8,
+    "id": "change-8",
+    "device": "south",
+    "revision": 6,
+    "status": "partial",
+    "steps": [
+      "filter"
+    ]
+  },
+  {
+    "kind": "suspension",
+    "seen": 10,
+    "when": 10,
+    "prefix": "192.0.2.128/25",
+    "max_len": 25,
+    "origin": 64498,
+    "start": 10,
+    "end": 55,
+    "allow": false,
+    "authority": "campus-maintainer"
+  },
+  {
+    "kind": "change",
+    "seen": 11,
+    "when": 9,
+    "id": "change-8",
+    "device": "north",
+    "revision": 8,
+    "status": "applied",
+    "steps": [
+      "filter",
+      "route"
+    ]
+  },
+  {
+    "kind": "rib",
+    "seen": 12,
+    "when": 12,
+    "device": "south",
+    "session": "collab",
+    "revision": 6,
+    "prefix": "192.0.2.0/25",
+    "path": [
+      64497,
+      64498
+    ],
+    "next": "campus",
+    "view": "out"
+  },
+  {
+    "kind": "rib",
+    "seen": 13,
+    "when": 8,
+    "device": "south",
+    "session": "st",
+    "revision": 5,
+    "prefix": "192.0.2.128/25",
+    "path": [
+      64498
+    ],
+    "next": "north",
+    "view": "best"
+  }
+]
